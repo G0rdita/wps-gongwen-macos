@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>WPS 公文排版</title>
+  <options customize="never" require-scripts="true" hostArchitectures="arm64,x86_64"/>
+  <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+  <welcome file="Welcome.html" mime-type="text/html"/>
+  <conclusion file="Conclusion.html" mime-type="text/html"/>
+  <choices-outline>
+    <line choice="gongwen"/>
+  </choices-outline>
+  <choice id="gongwen" title="公文排版" visible="false">
+    <pkg-ref id="local.gongwen.wps.format"/>
+  </choice>
+  <pkg-ref id="local.gongwen.wps.format" version="4.6.0" onConclusion="none">gongwen-component.pkg</pkg-ref>
+</installer-gui-script>

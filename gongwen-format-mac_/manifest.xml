@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>公文排版</Name>
+  <Description>公文版式、文字格式和自动编号、公文部件、全文图片工具及 WPS 原生文档工具</Description>
+</JsPlugin>

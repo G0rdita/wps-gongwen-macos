@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公文排版</title>
+  <link rel="stylesheet" href="dialog.css">
+  <script src="main.js" defer></script>
+  <script src="heading-numbering.js" defer></script>
+  <script src="formatting.js" defer></script>
+  <script src="office-tools.js" defer></script>
+  <script src="pictures.js" defer></script>
+  <script src="dialog.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <form id="form">
+      <section id="fields"></section>
+      <p id="message" role="status" aria-live="polite"></p>
+      <footer>
+        <button id="reset" type="button" hidden>恢复默认</button>
+        <button id="close" type="button">关闭</button>
+        <button id="apply" type="submit">应用</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

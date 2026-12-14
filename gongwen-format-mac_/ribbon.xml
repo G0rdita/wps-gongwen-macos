@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="gongwenFormatTab" label="公文排版">
+        <group id="gongwenGroupLayout" label="版式与编辑">
+          <button id="gongwenPageLayout" label="应用版式" onAction="ApplyGongwenPageLayout" supertip="使用保存的版式设置，应用到当前文档。" size="large" getImage="GongwenIcon" />
+          <menu id="gongwenLayoutMenu" label="页面设置" size="large" getImage="GongwenIcon">
+            <button id="gongwenPageSettings" label="调整版式参数…" onAction="OpenGongwenDialog" supertip="调整并保存公文的页边距、行数、字数和固定行距。" />
+            <button id="gongwenLayoutCheck" label="检查页面版式" onAction="CheckGongwenLayout" />
+            <button id="gongwenLandscape" label="插入横页" onAction="InsertGongwenLandscape" />
+            <button id="gongwenHeaderLine" label="删除页眉横线" onAction="RemoveGongwenHeaderLine" />
+          </menu>
+          <menu id="gongwenClean" label="排版清理" size="large" getImage="GongwenIcon">
+            <button id="gongwenJoin" label="断行重排" onAction="CleanGongwenText" />
+            <button id="gongwenSoft" label="换行符转回车" onAction="CleanGongwenText" />
+            <button id="gongwenWhitespace" label="删除所有空白" onAction="CleanGongwenText" />
+            <button id="gongwenSpacesSelected" label="删除所选空格" onAction="CleanGongwenText" />
+            <button id="gongwenEmpty" label="删除空行" onAction="RemoveGongwenEmptyLines" />
+            <button id="gongwenRemoveGraphic" label="删除图片与图表" onAction="RemoveGongwenObjects" />
+            <button id="gongwenRemoveLinks" label="删除超链接" onAction="RemoveGongwenObjects" />
+            <menuSeparator id="gongwenCleanTypography" />
+            <button id="gongwenEnglishSpace" label="中英文之间加空格" onAction="CleanGongwenText" />
+            <button id="gongwenPunctChinese" label="英文标点转中文" onAction="CleanGongwenText" />
+            <button id="gongwenPunctEnglish" label="中文标点转英文" onAction="CleanGongwenText" />
+          </menu>
+          <button id="gongwenPlainPaste" label="纯文本粘贴" onAction="PasteGongwenText" supertip="只粘贴文字并沿用当前位置格式。" size="large" getImage="GongwenIcon" />
+        </group>
+        <group id="gongwenGroupText" label="文字格式">
+          <button id="gongwenTitle" label="大标题" onAction="ApplyGongwenParagraph" size="large" getImage="GongwenIcon" />
+          <splitButton id="gongwenBodySplit" size="large">
+            <button id="gongwenBody" label="正文" onAction="ApplyGongwenParagraph" getImage="GongwenIcon" />
+            <menu id="gongwenBodyMenu">
+              <button id="gongwenWholeBody" label="全文整理正文" onAction="OrganizeGongwenBody" supertip="按公文预设整理标题和正文，保留标题内容及原有编号，可以一次撤销。" />
+            </menu>
+          </splitButton>
+          <menu id="gongwenParagraphs" label="标题与段落" size="large" getImage="GongwenIcon">
+            <button id="gongwenHeading1" label="一级标题  一、" onAction="ApplyGongwenParagraph" />
+            <button id="gongwenHeading2" label="二级标题  （一）" onAction="ApplyGongwenParagraph" />
+            <button id="gongwenHeading3" label="三级标题  1．" onAction="ApplyGongwenParagraph" />
+            <button id="gongwenHeading4" label="四级标题  （1）" onAction="ApplyGongwenParagraph" />
+            <button id="gongwenNumberStart" label="指定标题起始编号…" onAction="OpenGongwenDialog" />
+            <button id="gongwenNumberAuto" label="手写编号转自动编号" onAction="ConvertGongwenManualNumbers" supertip="转换光标所在段落或所选段落的手写编号，保留原序号，转换成功后去掉手写前缀。" />
+            <button id="gongwenNumberPlain" label="编号转文字" onAction="ConvertGongwenNumbers" />
+            <menuSeparator id="gongwenParagraphBreak" />
+            <button id="gongwenIndent" label="首行缩进 2 字符" onAction="ApplyGongwenIndent" />
+            <button id="gongwenTop" label="段落顶格" onAction="TopAlignGongwenParagraph" />
+            <button id="gongwenTitleFont" label="指定二号标题字体…" onAction="OpenGongwenDialog" />
+            <menu id="gongwenTypography" label="字体与样式">
+              <button id="gongwenSizeHei" label="三号黑体" onAction="FormatGongwenText" />
+              <button id="gongwenSizeKai" label="三号楷体" onAction="FormatGongwenText" />
+              <button id="gongwenSizeFang" label="四号仿宋" onAction="FormatGongwenText" />
+              <button id="gongwenEmphasis" label="切换着重号" onAction="FormatGongwenText" />
+              <button id="gongwenHidden" label="切换隐藏文字" onAction="FormatGongwenText" />
+              <menuSeparator id="gongwenTypographyReplacement" />
+              <button id="gongwenFontFS1" label="仿宋 GB2312 转仿宋" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontFS2" label="仿宋转仿宋 GB2312" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontKT1" label="楷体 GB2312 转楷体" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontKT2" label="楷体转楷体 GB2312" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontHT" label="方正小标宋转黑体" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontBZ" label="黑体转方正小标宋" onAction="ReplaceGongwenFont" />
+              <button id="gongwenFontCustom" label="指定字体替换" onAction="OpenGongwenDialog" />
+              <menuSeparator id="gongwenTypographyStyles" />
+              <button id="gongwenStyles" label="生成公文样式" onAction="GenerateGongwenStyles" />
+              <button id="gongwenRebuildStyles" label="重建公文样式" onAction="GenerateGongwenStyles" />
+              <button id="gongwenFontSettings" label="设置公文字体及字号" onAction="OpenGongwenDialog" />
+            </menu>
+          </menu>
+        </group>
+        <group id="gongwenGroupInsert" label="页码与插入">
+          <menu id="gongwenPages" label="页码" size="large" getImage="GongwenIcon">
+            <button id="gongwenPagesOutside" label="横线 · 奇右偶左" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesCenter" label="横线 · 居中" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesRight" label="横线 · 居右" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesLeft" label="横线 · 居左" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesPlain" label="数字 · 居中" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesChinese" label="第 X 页 · 居中" onAction="ApplyGongwenPageNumber" />
+            <button id="gongwenPagesTotal" label="第 X 页 / 共 Y 页 · 居中" onAction="ApplyGongwenPageNumber" />
+            <menuSeparator id="gongwenPagesOptions" />
+            <button id="gongwenPagesRepair" label="修复页码显示" onAction="RepairGongwenPageNumbers" supertip="修复页码被挤压或奇偶页高度不齐，保留自动编号。" />
+            <button id="gongwenPagesReportHeight" label="统一页码高度" onAction="MatchGongwenReportPageHeight" supertip="统一仅含页码的纵向页脚高度。" />
+            <button id="gongwenPagesLandscapeFooter" label="下移横向页脚" onAction="AdjustGongwenLandscapeFooter" supertip="只调整横向节的页脚距底端，保留页码样式和正文排版。" />
+            <button id="gongwenPagesCheck" label="检查页码" onAction="CheckGongwenPageNumbers" />
+            <button id="gongwenPagesToc" label="更新目录页码" onAction="UpdateGongwenToc" />
+          </menu>
+          <menu id="gongwenComponents" label="公文部件" size="large" getImage="GongwenIcon">
+            <button id="gongwenHeadSingle" label="单行发文机关" onAction="InsertGongwenComponent" />
+            <button id="gongwenHeadJoint" label="联合发文机关" onAction="InsertGongwenComponent" />
+            <button id="gongwenRedLine" label="红色分隔线" onAction="ApplyGongwenRedLine" />
+            <button id="gongwenLetterTop" label="函线（上沿）" onAction="InsertGongwenComponent" />
+            <button id="gongwenLetterBottom" label="函线（下沿）" onAction="InsertGongwenComponent" />
+            <button id="gongwenBinding" label="装订线" onAction="InsertGongwenComponent" />
+            <menuSeparator id="gongwenComponentsImprint" />
+            <button id="gongwenImprintSingle" label="双线（单行版记）" onAction="InsertGongwenImprint" />
+            <button id="gongwenImprintDouble" label="三线（双行版记）" onAction="InsertGongwenImprint" />
+            <menuSeparator id="gongwenComponentsExtra" />
+            <button id="gongwenDate" label="插入日期" onAction="InsertGongwenDate" />
+            <menu id="gongwenSymbols" label="符号">
+              <button id="gongwenSymbol0" label="㎡" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol1" label="‰" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol2" label="℃" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol3" label="·" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol4" label="、" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol5" label="～" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol6" label="＋" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol7" label="－" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol8" label="×" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol9" label="÷" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol10" label="①" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol11" label="②" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol12" label="③" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol13" label="④" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol14" label="⑤" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol15" label="⑥" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol16" label="⑦" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol17" label="⑧" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol18" label="⑨" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol19" label="⑩" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol20" label="□" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol21" label="★" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol22" label="m³" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol23" label="……" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol24" label="——" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol25" label="〔〕" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol26" label="《》" onAction="InsertGongwenSymbol" />
+              <button id="gongwenSymbol27" label="〈〉" onAction="InsertGongwenSymbol" />
+              <menuSeparator id="gongwenSymbolsConvert" />
+              <button id="gongwenBracketSquare" label="中括号转六角括号" onAction="CleanGongwenText" />
+              <button id="gongwenBracketBlack" label="黑括号转六角括号" onAction="CleanGongwenText" />
+              <button id="gongwenCircled" label="数字转带圈序号" onAction="CircleGongwenNumber" />
+            </menu>
+            <menu id="gongwenStamp" label="公章">
+              <button id="gongwenStampEmbed" label="嵌入公章图片" onAction="InsertGongwenStamp" />
+              <button id="gongwenStampLink" label="链接公章图片" onAction="InsertGongwenStamp" />
+            </menu>
+          </menu>
+        </group>
+        <group id="gongwenGroupPictures" label="图片">
+          <button id="gongwenPictureBorderAll" label="全文加边框" onAction="BorderGongwenPicture" supertip="一键为全文所有图片添加边框。默认黑色 1 磅。" size="large" getImage="GongwenIcon" />
+          <button id="gongwenPictureSizeAll" label="统一图片尺寸" onAction="SizeGongwenPicture" supertip="无需选图，直接为全文所有图片应用已保存的尺寸。默认宽 12 厘米，保持比例。" size="large" getImage="GongwenIcon" />
+          <button id="gongwenPictureCenterAll" label="全文图片居中" onAction="CenterGongwenPictures" size="large" getImage="GongwenIcon" supertip="居中全文独立图片。保留与文字同行的嵌入型图片和该段落的对齐。"/>
+          <menu id="gongwenPictureMenu" label="图片设置" size="large" getImage="GongwenIcon">
+            <button id="gongwenPictureBorder" label="给所选图片加边框" onAction="BorderGongwenPicture" supertip="选择图片后，套用上次使用的颜色和线宽。初始设置为黑色 1 磅。" />
+            <menuSeparator id="gongwenPictureMenuOptions" />
+            <button id="gongwenPictureBorderSettings" label="边框颜色和粗细…" onAction="OpenGongwenDialog" />
+            <button id="gongwenPictureSizeSettings" label="尺寸和比例…" onAction="OpenGongwenDialog" />
+          </menu>
+        </group>
+        <group id="gongwenGroupOther" label="文档工具">
+          <menu id="gongwenCopies" label="导出副本" size="large" getImage="GongwenIcon">
+            <button id="gongwenPdfCopy" label="生成 PDF 副本" onAction="ExportGongwenCopy" />
+            <button id="gongwenDocCopy" label="另存为 DOC 副本…" onAction="ExportGongwenCopy" />
+            <button id="gongwenPictureCopy" label="输出为图片…" onAction="OpenGongwenNativeCommand" />
+          </menu>
+          <menu id="gongwenDocumentTools" label="文档工具" size="large" getImage="GongwenIcon">
+            <button id="gongwenProtect" label="限制编辑" onAction="OpenGongwenNativeCommand" />
+            <menu id="gongwenPasswords" label="文档加密">
+              <button id="gongwenEncrypt" label="设置密码…" onAction="OpenGongwenNativeCommand" />
+              <button id="gongwenClearOpenPassword" label="清除打开密码" onAction="ClearGongwenPassword" />
+              <button id="gongwenClearWritePassword" label="清除修改密码" onAction="ClearGongwenPassword" />
+            </menu>
+            <button id="gongwenSpeak" label="朗读 / 停止" onAction="SpeakGongwenSelection" />
+            <button id="gongwenSummary" label="文档摘要" onAction="OpenGongwenNativeCommand" />
+          </menu>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

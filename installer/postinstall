@@ -1,0 +1,16 @@
+#!/bin/zsh
+set -euo pipefail
+
+if [[ "$EUID" -eq 0 ]]; then
+  print -u2 '请选择「仅为我安装」。'
+  exit 1
+fi
+
+user_dir=$(/usr/bin/dscacheutil -q user -a uid "$EUID" | /usr/bin/sed -n 's/^dir: //p')
+if [[ "$user_dir" != /* || "$user_dir" == / || ! -d "$user_dir" || ! -O "$user_dir" ]]; then
+  print -u2 '找不到当前用户的个人文件夹。'
+  exit 1
+fi
+
+export GONGWEN_USER_DIR="$user_dir"
+exec /bin/zsh "${0:A:h}/install-macos.command"
