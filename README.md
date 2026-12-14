@@ -5,7 +5,7 @@
 ## 安装
 
 1. 先在这台 Mac 上启动一次 WPS Office。
-2. 到 [Releases](../../releases) 下载 `WPS-Gongwen-macOS-v4.6.pkg`，双击打开安装器，选择「仅为我安装」。
+2. 到 [最新发布页](https://github.com/G0rdita/wps-gongwen-macos/releases/latest) 下载 `WPS-Gongwen-macOS` 的 `.pkg` 安装包，双击打开安装器，选择「仅为我安装」。
 3. 完全退出并重新打开 WPS Office。打开一份文字文档，在顶部找到「公文排版」。
 
 需要支持 JS 加载项的 macOS 版 WPS Office。安装包尚未经过 Apple Developer ID 签名和公证，部分 Mac 或受管理设备可能拦截安装。[Apple 关于 macOS 验证的说明](https://support.apple.com/zh-cn/102445)

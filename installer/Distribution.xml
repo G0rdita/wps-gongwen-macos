@@ -11,5 +11,5 @@
   <choice id="gongwen" title="公文排版" visible="false">
     <pkg-ref id="local.gongwen.wps.format"/>
   </choice>
-  <pkg-ref id="local.gongwen.wps.format" version="4.6.0" onConclusion="none">gongwen-component.pkg</pkg-ref>
+  <pkg-ref id="local.gongwen.wps.format" version="1.0.0" onConclusion="none">gongwen-component.pkg</pkg-ref>
 </installer-gui-script>
